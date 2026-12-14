@@ -45,6 +45,8 @@ function frequencies(data) {
       const block = view.getInt32(pos, true)
       if ((block & 0x40404040) !== 0x40404040) break
       hash = Math.imul(hash ^ block, 16777619)
+      // Feed the fourth letter into the low bits for the next multiply.
+      hash ^= block >>> 24
       pos += 4
     }
     while (pos < data.length && data[pos] >= 97) {
